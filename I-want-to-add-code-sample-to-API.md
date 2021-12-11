@@ -18,6 +18,16 @@ paths:
 
 ### Additional info
 
+#### External files
+
+If you want to add code samples that have more than a couple of lines of code you should try to add them as separate files. You can do this by replacing `source` value with `$ref` to the file:
+```yaml
+- lang: PHP
+  source:
+    $ref: ../code_samples/PHP/echo/post.php
+```
+Now during the compilation, the content of the `post.php` file will be converter to string and put into the `source` attribute.
+
 #### Languages
 
 List of supported languages that can be put into `lang` attribute:
