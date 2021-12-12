@@ -7,6 +7,7 @@
 title: "Page Title"
 date: "2021-12-10T23:19:51.246Z"
 docVersion: 1.x
+description: Some page description for SEO purposes
 category: authentication
 isTop: true
 ---
@@ -30,6 +31,13 @@ When setting the `version` please use [Semantic Versioning](https://semver.org/)
 
 If you want to include files like an image, put it into the same directory as `.md` file and link to it in the markdown like <pre>\!\[Alt text\]\(./image.png\)</pre>
 
+#### Adding other files
+
+If you want to add any other kind of file just create a local link to that file:
+```markdown
+[Some document](path-to-file.pdf)
+```
+
 #### Selecting category
 
 Categories are stored in `./siteConfig.js` and defined app-wide. You can select only one category by using its `key` property. Put that property into `category` attribute in the markdown file.
@@ -40,3 +48,20 @@ Categories are stored in `./siteConfig.js` and defined app-wide. You can select 
 You can use LATEX syntax by just putting it between `$` tags like: <pre>$x^2$</pre>. If your latex is multiline or has to be displayed as a new paragraph use double `$$` tag, like: <pre>$$
 x^2
 $$</pre>
+
+#### I want to have a custom URL for this page
+
+Normally the URL slug is created from page name, so if you name your page `title: "Page Title"` it will create page at `/version-number/page-title` (for each matching version). If you want to change that `page-title` part of the URL just put a `slug` attribute into the markdown like:
+```markdown
+---
+title: "Page Title"
+slug: custom-slug-url
+date: "2021-12-10T23:19:51.246Z"
+docVersion: 1.x
+description: Some page description for SEO purposes
+category: authentication
+isTop: true
+---
+```
+
+Remember that `slug` has to be valid URL path, no `/` or other non-URL characters are allowed.
